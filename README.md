@@ -33,6 +33,8 @@ Put `widont.js` in `assets/js/` and add this to your footer partial:
 
 For each matching element, a `TreeWalker` collects all text nodes. Starting from the last text node and working backwards, it finds the last space character and replaces it with `\u00a0` (non-breaking space). This handles elements with inline markup (`<code>`, `<em>`, `<a>`) correctly — the walker sees through the tags to the actual text.
 
+Browsers also break a line after a hyphen, so a non-breaking space alone lets "three-word sentence" split after "three-". When the last two words contain a hyphen, they go in an `inline-block` span instead. The span moves to the next line whole, and still wraps if the line is too narrow for it.
+
 ## History
 
 The name and the idea come from [Shaun Inman's WordPress plugin](https://web.archive.org/web/20230226065450/https://shauninman.com/archive/2006/08/22/widont_wordpress_plugin) (2006), which John Gruber amplified on Daring Fireball. I wrote a jQuery/CoffeeScript version for discardedlies.com around 2007. This is a rewrite for modern browsers, no dependencies.
