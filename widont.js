@@ -8,9 +8,12 @@
 document.addEventListener('DOMContentLoaded', () => {
   const selectors = [
     'article h1',
+    'main > h1',
     'article h2',
+    'main h2',
     'article h3',
     'article p',
+    'main content p',
     '.post-title',
   ]
 

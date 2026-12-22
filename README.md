@@ -18,7 +18,7 @@ Drop `widont.js` into your site and load it after the DOM:
 <script src="/js/widont.js"></script>
 ```
 
-It runs on `DOMContentLoaded` and processes `article h1`, `article h2`, `article h3`, `article p`, and `.post-title`. Edit the `selectors` array at the top of the file to match your markup.
+It runs on `DOMContentLoaded` and processes `article h1`, `article h2`, `article h3`, `article p`, `main > h1`, `main h2`, `main content p`, and `.post-title`. Edit the `selectors` array at the top of the file to match your markup.
 
 ## Hugo
 
