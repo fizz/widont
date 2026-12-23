@@ -33,7 +33,7 @@ Put `widont.js` in `assets/js/` and add this to your footer partial:
 
 For each matching element, a `TreeWalker` collects all text nodes. Starting from the last text node and working backwards, it finds the last space character and replaces it with `\u00a0` (non-breaking space). This handles elements with inline markup (`<code>`, `<em>`, `<a>`) correctly — the walker sees through the tags to the actual text.
 
-Browsers also break a line after a hyphen, so a non-breaking space alone lets "three-word sentence" split after "three-". When the last two words contain a hyphen, they go in an `inline-block` span instead. The span moves to the next line whole, and still wraps if the line is too narrow for it.
+Browsers also break a line after a hyphen, so a non-breaking space alone lets "three-word sentence" split after "three-". When the last two words contain a hyphen, they go in an `inline-block` span instead. The span moves to the next line whole, and still wraps if the line is too narrow for it. Its `max-width` is `100%`, so `overflow-wrap: break-word` still works inside it on a very narrow screen.
 
 ## History
 
